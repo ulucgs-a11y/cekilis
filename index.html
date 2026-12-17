@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yılbaşı çekilişi</title>
+<meta name="claude:search" content="Uzaktan yılbaşı hediye çekilişi (gizli Noel Baba, yılbaşı kurası, torbadan isim çekme): düzenleyen isimleri yazar ve gruba tek bir bağlantı gönderir; herkes bağlantıda kendi ismine dokunup kırmızı kadife torbadan bir isim çeker. Kimse kendini çekmez, her isim bir kez çıkar, eşleşmeler tamamen rastgele. Koyu çam yeşili zemin, kar ve konfeti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--pine:#0d3a2d;--cream:#fff6e5;--ink:#2a1712;--red:#e5383b;--red2:#a91c27;--gold:#f4c95d;--leaf:#1f7a55;--mute:rgba(255,246,229,.74);--line:rgba(42,23,18,.14)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--pine) radial-gradient(120% 70% at 50% 0%,#17573f 0%,#0d3a2d 55%,#082a20 100%) fixed;color:var(--cream);font:17px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+svg{display:block}
+#snow,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snow{z-index:0}#fx{z-index:60}
+main{position:relative;z-index:1;width:100%;max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1,h2,.disp{font-family:Fredoka,Rubik,sans-serif;font-weight:700;line-height:1.05;margin:0}
+
+/* düzenleyen */
+.top{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin:8px 0 22px}
+.top svg{width:clamp(92px,20vw,140px);height:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+.top h1{font-size:clamp(36px,7vw,52px)}
+.lead{margin:8px 0 0;color:var(--mute);max-width:52ch}
+.panel{background:var(--cream);color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.28);margin-bottom:18px}
+.panel h2{font-size:28px;margin-bottom:12px}
+.panel p{margin:0 0 12px}
+.addrow{display:flex;gap:8px}
+.addrow input,.fld{flex:1;width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:17px}
+.addrow input:focus,.fld:focus{border-color:var(--leaf);outline:none}
+.b1,.b2,.b3{min-height:52px;border-radius:999px;font-weight:700;border:0;padding:0 22px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.b1{width:100%;min-height:64px;margin-top:18px;background:var(--red);color:#fff;font:700 24px Fredoka,Rubik,sans-serif;box-shadow:0 5px 0 var(--red2);transition:transform .08s,box-shadow .08s}
+.b1:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--red2)}
+.b2{background:var(--leaf);color:#fff}
+.b3{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.b3.warn{color:var(--red2);border-color:rgba(169,28,39,.35)}
+.tip{font-size:15px;color:rgba(42,23,18,.62)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 6px}
+.chips li{display:flex;align-items:center;gap:2px;padding:0 4px 0 14px;min-height:44px;border-radius:999px;background:#fff;border:2px solid rgba(229,56,59,.28);font-weight:600}
+.chips li button{width:36px;height:36px;border:0;background:none;border-radius:50%;color:var(--red2);display:grid;place-items:center}
+.chips li button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.chips.mix li{animation:mix .26s ease-in-out infinite alternate}
+.chips.mix li:nth-child(3n){animation-duration:.19s}
+.chips.mix li:nth-child(3n+1){animation-duration:.23s;animation-direction:alternate-reverse}
+@keyframes mix{from{transform:translate(-5px,3px) rotate(-5deg)}to{transform:translate(5px,-4px) rotate(4deg)}}
+.cnt{font-weight:600;color:rgba(42,23,18,.7);margin:6px 0 0}
+.lbl{display:block;margin:18px 0 6px;font-weight:700}
+.lbl span{font-weight:400;color:rgba(42,23,18,.55)}
+.doneh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin-bottom:10px}
+.doneh h2{margin:0}
+.code{font-weight:600;color:rgba(42,23,18,.6)}
+.code b{font:700 22px Fredoka,Rubik,sans-serif;letter-spacing:.08em;color:var(--red2)}
+.linkbox{display:block;width:100%;padding:12px 14px;border-radius:14px;background:#fff;border:2px dashed rgba(31,122,85,.4);font-size:14px;color:rgba(42,23,18,.7);word-break:break-all;max-height:5.6em;overflow:hidden;margin:4px 0 14px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.acts .b2,.acts .b3{min-height:56px;font-size:17px;padding:0 14px;white-space:nowrap}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.who li{padding:4px 12px;border-radius:999px;background:rgba(42,23,18,.06);font-size:15px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.help{margin-top:16px;font-size:15px;color:rgba(42,23,18,.75)}
+.help summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.help ol{margin:4px 0 0;padding-left:20px}
+.alt{background:rgba(255,246,229,.08);color:var(--cream);box-shadow:none;border:1px solid rgba(255,246,229,.16)}
+.alt h2{font-size:22px}
+.alt p{color:var(--mute)}
+
+/* torba */
+.bagv{text-align:center;display:flex;flex-direction:column;align-items:center}
+.bagv h1{font-size:clamp(38px,9vw,60px);margin-top:6px}
+.bagv .lead{margin:6px auto 0;max-width:34ch;font-size:18px}
+.sack{position:relative;width:min(250px,60vw);margin:14px auto 6px}
+.sack svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 22px 26px rgba(0,0,0,.4))}
+.sack.idle svg{animation:wob 2.8s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes wob{0%,70%,100%{transform:none}76%{transform:rotate(-4deg)}82%{transform:rotate(4deg)}88%{transform:rotate(-2deg)}}
+.sack.shake svg{animation:shake .32s ease-in-out 4;transform-origin:50% 90%}
+@keyframes shake{25%{transform:translate(-8px,2px) rotate(-5deg)}75%{transform:translate(8px,-2px) rotate(5deg)}}
+.sack.small{width:min(150px,38vw)}
+.pick{width:100%;max-width:640px;margin:10px auto 0}
+.pick h2{font-size:26px;margin-bottom:12px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;list-style:none;margin:0;padding:0}
+.names button{width:100%;min-height:60px;padding:6px 12px;border-radius:18px;border:0;background:var(--cream);color:var(--ink);font:700 20px Fredoka,Rubik,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.25);overflow-wrap:anywhere}
+.names button.me{background:var(--gold)}
+.names button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.mine{margin:14px auto 0;max-width:36ch;padding:10px 16px;border-radius:14px;background:rgba(244,201,93,.16);color:var(--cream);font-weight:600}
+.hello{margin:0;font:600 20px Fredoka,Rubik,sans-serif;color:var(--mute)}
+#dName{font-size:clamp(46px,12vw,84px);margin:2px 0 4px;overflow-wrap:anywhere}
+.tag{position:absolute;left:50%;top:10%;width:max-content;max-width:88vw;transform:translate(-50%,0) scale(.15) rotate(-8deg);opacity:0;background:var(--cream);color:var(--ink);border-radius:18px;padding:16px 28px 18px;box-shadow:0 20px 44px rgba(0,0,0,.45);border:4px solid var(--gold);pointer-events:none;z-index:2}
+.tag.show{animation:rise 1s cubic-bezier(.2,1.35,.4,1) forwards}
+@keyframes rise{to{transform:translate(-50%,-8%) scale(1) rotate(-2deg);opacity:1}}
+.tag span{display:block;font-weight:600;color:rgba(42,23,18,.6);font-size:16px}
+.tag strong{display:block;font:700 clamp(40px,11vw,70px)/1.05 Fredoka,Rubik,sans-serif;color:var(--red2);overflow-wrap:anywhere}
+#dNote{margin:30px auto 0;max-width:34ch;padding:12px 18px;border-radius:16px;background:rgba(255,246,229,.1);font-size:18px;font-weight:600}
+.guard{margin:10px auto 0;max-width:34ch;color:var(--mute)}
+.guard b{color:var(--cream)}
+.bagv .b1{max-width:420px}
+.ghost{margin-top:14px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid rgba(255,246,229,.3);background:transparent;color:var(--cream);font-weight:700}
+.foot{margin:26px auto 0;max-width:42ch;font-size:15px;color:rgba(255,246,229,.62)}
+.foot b{letter-spacing:.08em;color:var(--cream)}
+.bad{max-width:520px;margin:0 auto;text-align:left}
+
+/* pencereler */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(4,20,14,.66)}
+.card{width:100%;max-width:440px;background:var(--cream);color:var(--ink);border-radius:22px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.card h3{margin:0 0 8px;font:700 26px/1.15 Fredoka,Rubik,sans-serif}
+.card p{margin:0 0 16px}
+.card textarea{width:100%;min-height:130px;border-radius:12px;border:2px solid var(--line);padding:10px;font:15px/1.4 Rubik,sans-serif;color:var(--ink);background:#fff;margin-bottom:12px}
+.card .row{justify-content:flex-end;margin-top:4px}
+.b1.sm{width:auto;min-height:52px;margin:0;font:700 17px Rubik,sans-serif;box-shadow:none;padding:0 22px}
+#toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--cream);color:var(--ink);padding:12px 20px;border-radius:999px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .25s,transform .25s;width:max-content;max-width:min(440px,calc(100vw - 32px));text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:520px){.top{grid-template-columns:1fr;text-align:center}.top svg{margin:0 auto}.lead{margin-inline:auto}.panel{padding:18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tag{transform:translate(-50%,-8%);opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="vel" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#f0464b"/><stop offset=".6" stop-color="#c8202e"/><stop offset="1" stop-color="#8e1420"/></radialGradient>
+    <symbol id="bag" viewBox="0 0 220 240">
+      <path d="M78 66C56 58 50 40 62 30C74 22 92 34 110 46C128 34 146 22 158 30C170 40 164 58 142 66Z" fill="#a51a26"/>
+      <path d="M86 70C40 92 18 140 24 182C30 222 70 236 110 236C150 236 190 222 196 182C202 140 180 92 134 70Z" fill="url(#vel)"/>
+      <path d="M60 120C52 150 56 186 74 214" fill="none" stroke="#ff7a7e" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+      <path d="M84 72C100 78 120 78 136 72" fill="none" stroke="#f4c95d" stroke-width="9" stroke-linecap="round"/>
+      <path d="M128 76C140 92 146 104 140 116M132 76C150 86 162 92 166 104" fill="none" stroke="#f4c95d" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="140" cy="118" r="7" fill="#f4c95d"/><circle cx="167" cy="107" r="7" fill="#f4c95d"/>
+      <path d="M92 150l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#f4c95d" opacity=".9"/>
+      <path d="M130 176l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#f4c95d" opacity=".75"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main id="org" hidden>
+  <header class="top">
+    <svg viewBox="0 0 220 240" aria-hidden="true"><use href="#bag"/></svg>
+    <div>
+      <h1>Yılbaşı çekilişi</h1>
+      <p class="lead">İsimleri yaz, gruba tek bir bağlantı gönder. Herkes bağlantıda kendi ismine dokunup torbadan bir isim çeker. Kimse kendini çekmez, her isim bir kez çıkar.</p>
+    </div>
+  </header>
+
+  <section id="step1" class="panel" aria-labelledby="h1s">
+    <h2 id="h1s">Kimler var?</h2>
+    <form id="addF" class="addrow"><input id="nm" placeholder="İsim yaz" maxlength="20" autocomplete="off" enterkeyhint="done" aria-label="İsim"><button class="b2">Ekle</button></form>
+    <ul id="chips" class="chips" aria-label="Katılanlar"></ul>
+    <p id="cnt" class="cnt"></p>
+    <p class="tip">Listeyi toplu da yapıştırabilirsin, her satıra bir isim.</p>
+    <label class="lbl" for="note">Herkese not <span>(isteğe bağlı)</span></label>
+    <input id="note" class="fld" maxlength="60" placeholder="ör. Bütçe 500 ₺, 31 Aralık'ta açıyoruz" autocomplete="off">
+    <button id="go" class="b1" disabled>Torbayı hazırla</button>
+    <div class="row"><button id="wipe1" class="b3 warn" type="button">Her şeyi sil</button></div>
+  </section>
+
+  <section id="step2" class="panel" aria-labelledby="h2s" hidden>
+    <div class="doneh"><h2 id="h2s">Torba hazır</h2><span class="code">Kod <b id="code"></b></span></div>
+    <p>Bu bağlantıyı <b>gruba</b> gönder. Kimin kimi çekeceği torba hazırlanırken rastgele belirlendi; bu ekran onu göstermez, sen de görmüyorsun.</p>
+    <span id="link" class="linkbox"></span>
+    <div class="acts">
+      <a id="wa" class="b2" href="#" target="_blank" rel="noopener">WhatsApp'ta gönder</a>
+      <button id="cp" class="b3" type="button">Bağlantıyı kopyala</button>
+      <button id="try" class="b3" type="button">Torbayı aç</button>
+    </div>
+    <p class="cnt" style="margin-top:16px">Torbadaki isimler</p>
+    <ul id="who" class="who"></ul>
+    <details class="help">
+      <summary>Bağlantı başkalarında açılmıyorsa</summary>
+      <ol>
+        <li>Bu sayfayı claude.ai'de aç ve paylaş menüsünden bağlantıya sahip herkesin görebileceği şekilde paylaş.</li>
+        <li>Bağlantıyı kendine gönderip Claude'a giriş yapmamış bir tarayıcıda dene.</li>
+        <li>Açamayan kişi mesajı kopyalayıp bu sayfanın en altındaki kutuya yapıştırabilir.</li>
+      </ol>
+    </details>
+    <div class="row"><button id="redo" class="b3" type="button">Baştan yap</button><button id="wipe2" class="b3 warn" type="button">Her şeyi sil</button></div>
+  </section>
+
+  <section class="panel alt" aria-labelledby="h3s">
+    <h2 id="h3s">Sana bir bağlantı mı geldi?</h2>
+    <p>Açılmadıysa gelen mesajı olduğu gibi buraya yapıştır.</p>
+    <form id="pasteF" class="addrow"><input id="paste" class="fld" placeholder="Mesajı yapıştır" autocomplete="off" aria-label="Gelen mesaj"><button class="b2">Aç</button></form>
+  </section>
+</main>
+
+<main id="bagMain" class="bagv" hidden>
+  <div id="vPick">
+    <h1>Yılbaşı torbası</h1>
+    <p class="lead">İsmine dokun, sonra torbadan çek. Çektiğin kişiyi kimseye söyleme.</p>
+    <div class="sack small idle"><svg viewBox="0 0 220 240" aria-hidden="true"><use href="#bag"/></svg></div>
+    <p id="mine" class="mine" hidden></p>
+    <section class="pick" aria-labelledby="pickH">
+      <h2 id="pickH">Sen kimsin?</h2>
+      <ul id="names" class="names"></ul>
+    </section>
+  </div>
+
+  <div id="vDraw" hidden>
+    <p class="hello">Merhaba</p>
+    <h1 id="dName"></h1>
+    <p id="dLead" class="lead">Torbaya elini at, hediye alacağın kişiyi çek.</p>
+    <div id="sack" class="sack idle">
+      <svg viewBox="0 0 220 240" aria-hidden="true"><use href="#bag"/></svg>
+      <div id="tag" class="tag" aria-live="polite"><span>Senin çektiğin kişi</span><strong id="dTo"></strong></div>
+    </div>
+    <p id="dNote" hidden></p>
+    <p id="guard" class="guard"></p>
+    <button id="drawB" class="b1">Torbadan çek</button>
+    <button id="backB" class="ghost">Başka isim seç</button>
+  </div>
+
+  <p class="foot">Çekiliş kodu <b id="bCode"></b> · Eşleşmeler torba hazırlanırken tamamen rastgele belirlendi. Kim önce çekerse çeksin sonuç değişmez: kimse kendini çekmez, her isim bir kez çıkar, sona kalan da kendine takılmaz.</p>
+</main>
+
+<main id="bad" hidden>
+  <section class="panel bad">
+    <h2>Bu bağlantı açılamadı</h2>
+    <p>Bağlantının bir kısmı kopmuş olabilir. Sana gelen mesajı olduğu gibi aşağıya yapıştır.</p>
+    <form id="pasteF2" class="addrow"><input id="paste2" class="fld" placeholder="Mesajı yapıştır" autocomplete="off" aria-label="Gelen mesaj"><button class="b2">Aç</button></form>
+  </section>
+</main>
+
+<div id="dlg" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="dlgH">
+  <div class="card">
+    <h3 id="dlgH"></h3>
+    <p id="dlgP"></p>
+    <div class="row"><button id="dlgNo" class="b3">Vazgeç</button><button id="dlgOk" class="b1 sm"></button></div>
+  </div>
+</div>
+
+<div id="cpy" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="cpyH">
+  <div class="card">
+    <h3 id="cpyH">Elle kopyala</h3>
+    <p>Bu cihaz otomatik kopyalamaya izin vermedi. Bağlantıyı basılı tutup kopyala.</p>
+    <textarea id="cpyT" readonly aria-label="Bağlantı"></textarea>
+    <div class="row"><button id="cpyX" class="b1 sm">Tamam</button></div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const BASE=/(^|\.)github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://claude.ai/artifact/P7VtRsp1x7chKCSadyBFRv';
+const KEY='cekilis.torba.v1',KEYD='cekilis.cekenler.v1';
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const low=s=>s.toLocaleLowerCase('tr-TR');
+const coll=new Intl.Collator('tr');
+const MAXN=30;
+try{for(const k of ['cekilis.v1','cekilis.sifreli.v1','cekilis.deneme.v1','cekilis.sifre.v2','cekilis.deneme.v2']) localStorage.removeItem(k)}catch(e){}
+
+/* Tamamen rastgele: tarayıcının kriptografik üreteci, sapmasız seçim */
+function rnd(n){const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
+/* Kimse kendini çekmesin: karıştır, biri kendine düştüyse baştan karıştır (bütün geçerli dağılımlar eşit şanslı) */
+function derange(n){
+  for(;;){
+    const p=Array.from({length:n},(_,i)=>i);
+    for(let i=n-1;i>0;i--){const j=rnd(i+1);[p[i],p[j]]=[p[j],p[i]]}
+    if(p.every((v,i)=>v!==i)) return p;
+  }
+}
+
+/* bağlantı içeriği: harf ve rakamlardan oluşan, gözle okunmayan bir kod */
+const A32='0123456789abcdefghjkmnpqrstvwxyz';
+function b32(bytes){let v=0,b=0,o='';for(const x of bytes){v=((v<<8)|x)&0xffff;b+=8;while(b>=5){o+=A32[(v>>>(b-5))&31];b-=5}}if(b) o+=A32[(v<<(5-b))&31];return o}
+function unb32(s){
+  s=s.toLowerCase().replace(/[il]/g,'1').replace(/o/g,'0');
+  let v=0,b=0;const o=[];
+  for(const ch of s){const x=A32.indexOf(ch);if(x<0) return null;v=((v<<5)|x)&0xffff;b+=5;if(b>=8){o.push((v>>>(b-8))&255);b-=8}}
+  return new Uint8Array(o);
+}
+function stream(seed){let x=((seed^0x9e3779b9)>>>0)||1;return()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x&255}}
+function fnv(bytes){let h=0x811c9dc5;for(const x of bytes){h^=x;h=Math.imul(h,16777619)>>>0}return h}
+const TE=new TextEncoder();
+function seal(text){
+  const pl=TE.encode(text),h=fnv(pl),body=new Uint8Array(pl.length+2);
+  body.set(pl);body[pl.length]=h&255;body[pl.length+1]=(h>>>8)&255;
+  const n=new Uint8Array(3);crypto.getRandomValues(n);
+  const k=stream(n[0]|n[1]<<8|n[2]<<16),out=new Uint8Array(3+body.length);
+  out.set(n);for(let i=0;i<body.length;i++) out[3+i]=body[i]^k();
+  return b32(out);
+}
+function unsealText(tok){
+  const b=unb32(tok);if(!b||b.length<8) return null;
+  const k=stream(b[0]|b[1]<<8|b[2]<<16),body=b.slice(3).map(x=>x^k()),pl=body.slice(0,-2),h=fnv(pl);
+  if(body[body.length-2]!==(h&255)||body[body.length-1]!==((h>>>8)&255)) return null;
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(pl)}catch(e){return null}
+}
+/* torba: sürüm · kod · not · isimler · her ismin çektiği kişinin sırası */
+function packBag(id,note,names,perm){return seal(['2',id,note,names.join('\u001e'),perm.map(i=>A32[i]).join('')].join('\u001f'))}
+function openBag(tok){
+  const t=unsealText(tok);if(!t) return null;
+  const s=t.split('\u001f');if(s[0]!=='2'||s.length!==5) return null;
+  const names=s[3].split('\u001e'),perm=[...s[4]].map(c=>A32.indexOf(c));
+  if(names.length<3||names.some(n=>!n)||perm.length!==names.length) return null;
+  if(perm.some((v,i)=>v<0||v>=names.length||v===i)||new Set(perm).size!==perm.length) return null;
+  return {id:s[1],note:s[2],names,perm};
+}
+const linkOf=t=>`${BASE}#t${t}`;
+function tokenIn(text){
+  const m=String(text).match(/#t([0-9a-z]{16,})/i)||String(text).trim().match(/^t?([0-9a-z]{16,})$/i);
+  return m?m[1]:null;
+}
+
+/* durum */
+let O={names:[],note:'',draw:null};
+function cleanO(d){
+  if(!d||typeof d!=='object'||!Array.isArray(d.names)) return null;
+  const names=[];for(const x of d.names){const s=String(x||'').trim().slice(0,20);if(s&&names.length<MAXN&&!names.some(n=>low(n)===low(s))) names.push(s)}
+  const note=String(d.note||'').slice(0,60);
+  const w=d.draw;
+  const draw=w&&typeof w==='object'&&typeof w.t==='string'&&/^[0-9a-z]+$/.test(w.t)&&openBag(w.t)?{id:String(w.id||'').slice(0,8),t:w.t}:null;
+  return {names,note,draw};
+}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(O))}catch(e){}};
+let D={};
+try{const x=JSON.parse(localStorage.getItem(KEYD)||'{}');if(x&&typeof x==='object') for(const [k,v] of Object.entries(x)) if(typeof v==='string') D[k.slice(0,8)]=v.slice(0,20)}catch(e){}
+const saveD=()=>{try{localStorage.setItem(KEYD,JSON.stringify(D))}catch(e){}};
+
+/* ses */
+let AC=null;
+function ac(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C) return null;AC=new C()}if(AC.state==='suspended') AC.resume();return AC}catch(e){return null}}
+function tone(f,d,{type='sine',gain=.2,at=0,to=null}={}){
+  const c=ac();if(!c) return;const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(to) o.frequency.exponentialRampToValueAtTime(to,t+d);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.05);
+}
+function rattle(ms){const n=Math.floor(ms/70);for(let i=0;i<n;i++) tone(400+rnd(800),.05,{type:'triangle',gain:.07,at:i*.07})}
+const chime=()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.7,{type:'triangle',gain:.13,at:.06+i*.09}));
+const pop=()=>tone(220,.22,{type:'sine',gain:.3,to:90});
+
+/* küçük yardımcılar */
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+let okFn=null;
+function ask(h,p,ok,fn){$('#dlgH').textContent=h;$('#dlgP').textContent=p;$('#dlgOk').textContent=ok;okFn=fn;$('#dlg').hidden=false;$('#dlgOk').focus()}
+$('#dlgOk').onclick=()=>{$('#dlg').hidden=true;const f=okFn;okFn=null;f&&f()};
+$('#dlgNo').onclick=()=>{$('#dlg').hidden=true;okFn=null};
+for(const id of ['#dlg','#cpy']) $(id).addEventListener('click',e=>{if(e.target===e.currentTarget) e.currentTarget.hidden=true});
+$('#cpyX').onclick=()=>{$('#cpy').hidden=true};
+const X='<svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>';
+
+/* düzenleyen ekranı */
+const groupMsg=()=>`Yılbaşı çekilişi torbası hazır! Bağlantıya gir, kendi ismine dokun ve torbadan çek. Kimse kendini çekmez, her isim bir kez çıkar. Çektiğin kişiyi kimseye söyleme:\n${linkOf(O.draw.t)}`;
+function renderOrg(){
+  const d=O.draw;
+  $('#step1').hidden=!!d;$('#step2').hidden=!d;
+  if(!d){
+    $('#chips').innerHTML=O.names.map((n,i)=>`<li>${esc(n)}<button type="button" data-i="${i}" aria-label="${esc(n)} çıkar">${X}</button></li>`).join('');
+    const k=O.names.length;
+    $('#cnt').textContent=k?`${k} kişi`+(k<3?' · en az 3 kişi gerekli':k>=MAXN?` · en fazla ${MAXN} kişi`:''):'Henüz kimse yok.';
+    $('#go').disabled=k<3;
+    $('#wipe1').hidden=!k&&!O.note;
+    if(document.activeElement!==$('#note')) $('#note').value=O.note;
+    return;
+  }
+  const b=openBag(d.t);
+  $('#code').textContent=d.id;
+  $('#link').textContent=linkOf(d.t);
+  $('#wa').href=`https://wa.me/?text=${encodeURIComponent(groupMsg())}`;
+  $('#who').innerHTML=b.names.slice().sort(coll.compare).map(n=>`<li>${esc(n)}</li>`).join('');
+}
+function addNames(text){
+  const parts=String(text).split(/[\n\r,;]+/).map(s=>s.replace(/^\s*[-*•\d.)]+\s*/,'').trim().slice(0,20)).filter(Boolean);
+  let added=0,dup='',full=false;
+  for(const s of parts){
+    if(O.names.some(n=>low(n)===low(s))){dup=dup||s;continue}
+    if(O.names.length>=MAXN){full=true;break}
+    O.names.push(s);added++;
+  }
+  if(added){save();renderOrg()}
+  if(dup) toast(`${dup} zaten listede. Aynı isimden iki kişi varsa soyadının ilk harfini ekle.`);
+  else if(full) toast(`En fazla ${MAXN} kişi eklenebilir`);
+  return added;
+}
+$('#addF').addEventListener('submit',e=>{e.preventDefault();const i=$('#nm');if(addNames(i.value)||!i.value.trim()) i.value='';i.focus()});
+$('#nm').addEventListener('paste',e=>{
+  const t=(e.clipboardData||window.clipboardData)?.getData('text')||'';
+  if(/[\n\r,;]/.test(t)){e.preventDefault();const n=addNames(t);if(n) toast(`${n} isim eklendi`)}
+});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b) return;O.names.splice(+b.dataset.i,1);save();renderOrg()});
+$('#note').addEventListener('input',e=>{O.note=e.target.value.slice(0,60);save();$('#wipe1').hidden=!O.names.length&&!O.note});
+
+$('#go').onclick=()=>{
+  if(O.names.length<3) return;
+  const go=$('#go');go.disabled=true;go.textContent='Torba karışıyor…';
+  const ms=RM.matches?0:1500;
+  $('#chips').classList.add('mix');rattle(ms);
+  setTimeout(()=>{
+    const names=O.names.slice(),perm=derange(names.length);
+    const id=Array.from({length:4},()=>A32[rnd(32)]).join('').toUpperCase();
+    O.draw={id,t:packBag(id,O.note.trim(),names,perm)};save();
+    $('#chips').classList.remove('mix');go.textContent='Torbayı hazırla';
+    renderOrg();chime();burst(innerWidth/2,innerHeight*.3,90);
+    $('#step2').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'});$('#h2s').setAttribute('tabindex','-1');$('#h2s').focus({preventScroll:true});
+  },ms);
+};
+$('#cp').onclick=async()=>{
+  if(!O.draw) return;const m=linkOf(O.draw.t);
+  try{await navigator.clipboard.writeText(m);toast('Bağlantı kopyalandı')}
+  catch(err){$('#cpyT').value=m;$('#cpy').hidden=false;$('#cpyT').focus();$('#cpyT').select()}
+};
+$('#try').onclick=()=>{if(O.draw){try{location.hash='t'+O.draw.t}catch(e){}route()}};
+$('#redo').onclick=()=>ask('Baştan yapılsın mı?','Torba yeniden karıştırılır, isim listesi kalır. Gruba gönderdiğin eski bağlantı eski torbayı açmaya devam eder; karışıklık olmasın diye yeni bağlantıyı gönderip eskisini kullanmamalarını söyle.','Baştan yap',()=>{O.draw=null;save();renderOrg();scrollTo(0,0)});
+const wipe=()=>ask('Her şey silinsin mi?','İsim listesi, not ve hazırlanan torba bu cihazdan silinir. Gönderilmiş bir bağlantı varsa o yine açılır.','Her şeyi sil',()=>{O={names:[],note:'',draw:null};D={};save();saveD();$('#note').value='';renderOrg();scrollTo(0,0);toast('Her şey silindi')});
+$('#wipe1').onclick=wipe;$('#wipe2').onclick=wipe;
+function openFrom(text){
+  const t=tokenIn(text);
+  if(!t||!openBag(t)){toast('Bu mesajda geçerli bir bağlantı bulamadım');return}
+  try{location.hash='t'+t}catch(e){}
+  route();
+}
+$('#pasteF').addEventListener('submit',e=>{e.preventDefault();openFrom($('#paste').value)});
+$('#pasteF2').addEventListener('submit',e=>{e.preventDefault();openFrom($('#paste2').value)});
+
+/* torba ekranı */
+let G=null,me=-1,shown=false;
+function showPick(){
+  me=-1;shown=false;
+  $('#vPick').hidden=false;$('#vDraw').hidden=true;
+  const prev=D[G.id];
+  $('#mine').hidden=!prev;
+  if(prev) $('#mine').textContent=`Bu cihazdan ${prev} çekti. Tekrar görmek için ismine dokun.`;
+  $('#names').innerHTML=G.names.map((n,i)=>({n,i})).sort((a,b)=>coll.compare(a.n,b.n)).map(({n,i})=>`<li><button type="button" data-i="${i}" class="${n===prev?'me':''}">${esc(n)}</button></li>`).join('');
+}
+function showDraw(i){
+  me=i;shown=false;const n=G.names[i];
+  $('#vPick').hidden=true;$('#vDraw').hidden=false;
+  $('#dName').textContent=n;
+  $('#guard').innerHTML=`Bu sıra sadece <b>${esc(n)}</b> için. ${esc(n)} değilsen geri dön, sürprizi bozma.`;
+  $('#dTo').textContent='';
+  $('#dNote').textContent=G.note;$('#dNote').hidden=true;
+  $('#sack').className='sack idle';$('#tag').className='tag';
+  $('#drawB').hidden=false;$('#guard').hidden=false;$('#dLead').hidden=false;
+  $('#backB').textContent='Başka isim seç';
+  scrollTo(0,0);$('#drawB').focus({preventScroll:true});
+}
+$('#names').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-i]');if(!b) return;
+  const i=+b.dataset.i,prev=D[G.id];
+  if(prev&&prev!==G.names[i]) ask(`${G.names[i]} sen misin?`,`Bu cihazdan daha önce ${prev} çekti. Aynı telefonu kullanan başka biriysen devam et; değilsen ${G.names[i]} kişisinin sürprizini bozma.`,'Evet, devam',()=>showDraw(i));
+  else showDraw(i);
+});
+function draw(){
+  if(!G||me<0||shown) return;shown=true;
+  const sack=$('#sack');sack.classList.remove('idle');
+  $('#drawB').hidden=true;$('#guard').hidden=true;$('#dLead').hidden=true;
+  D[G.id]=G.names[me];saveD();
+  const fast=RM.matches;
+  if(!fast){sack.classList.add('shake');rattle(1200)}
+  setTimeout(()=>{
+    sack.classList.remove('shake');pop();
+    $('#dTo').textContent=G.names[G.perm[me]];$('#tag').classList.add('show');
+    setTimeout(()=>{
+      chime();const r=sack.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.2,170);
+      if(G.note) $('#dNote').hidden=false;
+      $('#backB').textContent='Gizle';
+    },fast?0:450);
+  },fast?0:1300);
+}
+$('#drawB').onclick=draw;
+$('#sack').onclick=draw;
+$('#backB').onclick=()=>{showPick();$('#pickH').scrollIntoView({block:'center'})};
+
+/* yönlendirme: #t... varsa torba, yoksa düzenleyen */
+function route(){
+  const m=location.hash.match(/^#t([0-9a-z]+)$/i);
+  const g=m?openBag(m[1]):null;
+  $('#org').hidden=!!m;$('#bagMain').hidden=!g;$('#bad').hidden=!(m&&!g);
+  if(g){G=g;$('#bCode').textContent=g.id;showPick()} else if(!m) renderOrg();
+  C=[];scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* kar ve konfeti */
+const snow=$('#snow'),fx=$('#fx'),S=snow.getContext('2d'),F=fx.getContext('2d');
+let W=0,H=0,P=[],C=[],dpr=1;
+function size(){
+  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  for(const c of [snow,fx]){c.width=W*dpr;c.height=H*dpr}
+  S.setTransform(dpr,0,0,dpr,0,0);F.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.round(Math.min(90,W*H/14000));
+  P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.4,v:.25+Math.random()*.7,p:Math.random()*6}));
+}
+const CC=['#e5383b','#f4c95d','#fff6e5','#2fb37a','#ff8fa3'];
+function burst(x,y,n){
+  if(RM.matches) return;
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=3+Math.random()*9;C.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,w:5+Math.random()*7,h:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:CC[i%CC.length],l:150+Math.random()*80})}
+}
+function tick(){
+  S.clearRect(0,0,W,H);
+  if(!RM.matches){
+    S.fillStyle='rgba(255,255,255,.7)';
+    for(const f of P){f.y+=f.v;f.p+=.01;f.x+=Math.sin(f.p)*.3;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}S.beginPath();S.arc(f.x,f.y,f.r,0,7);S.fill()}
+  }
+  F.clearRect(0,0,W,H);
+  if(C.length){
+    for(const p of C){p.vy+=.22;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l--;F.save();F.translate(p.x,p.y);F.rotate(p.r);F.fillStyle=p.c;F.globalAlpha=Math.min(1,p.l/40);F.fillRect(-p.w/2,-p.h/2,p.w,p.h);F.restore()}
+    C=C.filter(p=>p.l>0&&p.y<H+40);
+  }
+  requestAnimationFrame(tick);
+}
+addEventListener('resize',size);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#dlg').hidden=true;$('#cpy').hidden=true;okFn=null}});
+
+let d=null;try{d=cleanO(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
+if(d) O=d;
+size();route();requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
