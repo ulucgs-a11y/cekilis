@@ -392,7 +392,7 @@ const MODE={
   balina:{name:'Balina',icon:'#iW',ring:'YA HEP YA HİÇ · İLK ÇIKAN HAVUZU ALIR · YA HEP YA HİÇ · İLK ÇIKAN HAVUZU ALIR ·',
     txt:'Alınan sayılara dokunun. Torbadan <b>ilk çıkan alınmış sayı</b> havuzun tamamını alır. Torbada 90 sayının hepsi var; her çekilişte torbada kalan her sayının çıkma şansı eşit.'},
   hk:{name:'Hayatta Kalan',icon:'#iH',ring:'ÇIKAN SAYI YANAR · SON KALAN HAVUZU ALIR · ÇIKAN SAYI YANAR · SON KALAN HAVUZU ALIR ·',
-    txt:'Alınan sayılara dokunun. Torbadan sadece alınmış sayılar çıkar ve çıkan sayı <b>yanar</b>. Her sayın bir can: bütün sayıları yanan elenir, <b>en son ayakta kalan</b> havuzun tamamını alır. Her çekilişte torbada kalan her sayının çıkma şansı eşit.'},
+    txt:'Alınan sayılara dokunun. Torbada <b>90 sayının hepsi</b> var. Çıkan sayı alınmışsa <b>yanar</b> ve sahibi bir can kaybeder; kimsenin değilse <b>boş</b> geçer. Her sayın bir can: bütün sayıları yanan elenir, <b>en son ayakta kalan</b> havuzun tamamını alır. Her çekilişte torbada kalan her sayının çıkma şansı eşit.'},
   h2:{name:'Hedef 200',icon:'#iT',ring:'200’Ü GEÇEN YANAR · EN YAKIN HAVUZU ALIR · 200’Ü GEÇEN YANAR · EN YAKIN HAVUZU ALIR ·',
     txt:'Herkes giriş parasını havuza koyar. Önce herkese torbadan <b>2 sayı</b> çekilir. Sonra her turda herkes <b>aynı anda</b> karar verir: 👍 ÇEK ya da ✊ DUR. Toplamı <b>200’ü geçen yanar</b>. Sayı sınırı yok: herkes durana ya da yanana kadar oyun sürer. 200’ü geçmeden <b>200’e en yakın</b> olan havuzun tamamını alır; eşitlikte bölüşülür. Herkes yanarsa havuz bir sonraki oyuna devreder. Torbada 1–90 var; çıkan sayı geri girmez ve kalan her sayının çıkma şansı eşit.'}
 };
@@ -446,7 +446,7 @@ function cleanB(d){
   const price=Number.isInteger(d.price)&&d.price>0&&d.price<=1e7?d.price:200;
   const rounds=(Array.isArray(d.rounds)?d.rounds:[]).map(cleanWin).filter(Boolean).slice(-100);
   const mode=okMode(d.mode);
-  let drawn=nums(d.drawn);if(mode==='hk') drawn=drawn.filter(n=>n in sold);if(mode==='h2') drawn=[];
+  let drawn=nums(d.drawn);if(mode==='h2') drawn=[];
   const h2=cleanH2(d.h2,ids);let win=cleanWin(d.win);
   if(mode!=='h2') h2.g=null;
   if(win&&(win.mode!==mode)) win=null;
@@ -654,7 +654,7 @@ function renderW(){
   else{
     $('#hBoard').hidden=true;$('#hDec').hidden=true;
     $('#wPoolB').textContent=fmt(pool);
-    if(isHK()){const al=aliveNums();$('#wInfo').textContent=`${ents(al).size} oyuncu ayakta · ${al.length} sayı yanmadı`}
+    if(isHK()){const al=aliveNums();$('#wInfo').textContent=`${ents(al).size} oyuncu ayakta · ${al.length} can · torbada ${90-B.drawn.length} sayı`}
     else $('#wInfo').textContent=`${sold} sayı alındı · ${B.drawn.length-(B.win?1:0)} sayı yandı`;
     $('#wCand').innerHTML='';
     const l=B.drawn[B.drawn.length-1],el=$('#wNum');
@@ -662,7 +662,7 @@ function renderW(){
       $('#wIdle').hidden=true;el.hidden=false;el.textContent=l;el.className=uc(l)+(B.win&&!isHK()?'':' ash');
       $('#wWord').textContent=up(word(l));
       if(B.win) setOwner(B.win.name?`KAZANAN: ${up(B.win.name)}`:`KAZANAN SAYI ${B.win.n}`,true,B.win.c);
-      else if(isHK()){const k=okey(l),inf=entInfo(k),a=aliveNums().filter(x=>okey(x)===k).length;setOwner(a?`${up(inf.label)} · ${a} CAN KALDI`:`${up(inf.label)} ELENDİ`,!a,inf.c)}
+      else if(isHK()){if(!(l in B.sold)) setOwner('BOŞ · KİMSE CAN KAYBETMEDİ',false);else{const k=okey(l),inf=entInfo(k),a=aliveNums().filter(x=>okey(x)===k).length;setOwner(a?`${up(inf.label)} · ${a} CAN KALDI`:`${up(inf.label)} ELENDİ`,!a,inf.c)}}
       else setOwner('SAHİPSİZ · YANDI',false);
     }else{
       $('#wIdle').hidden=false;el.hidden=true;$('#wWord').textContent='';
@@ -999,14 +999,16 @@ function balReveal(n,has){
   }
 }
 
-/* Hayatta Kalan: torbada sadece yanmamış alınmış sayılar var; çıkan yanar, son kalan havuzu alır */
+/* Hayatta Kalan: torbada 90 sayının hepsi var; alınmış sayı çıkarsa sahibi bir can kaybeder, kimsenin değilse boş geçer; son kalan havuzu alır */
 function hkDraw(){
   const al=aliveNums(),before=ents(al).size;
   if(before<2){toast('Hayatta Kalan için en az iki oyuncu gerekli');return}
-  const n=al[rnd(al.length)],k=okey(n),rest=al.filter(x=>x!==n);
-  const lives=rest.filter(x=>okey(x)===k).length,after=ents(rest);
+  const ds=new Set(B.drawn),bag=ALL.filter(x=>!ds.has(x));
+  if(!bag.length) return;
+  const n=bag[rnd(bag.length)],hit=al.includes(n),k=hit?okey(n):'',rest=hit?al.filter(x=>x!==n):al;
+  const lives=hit?rest.filter(x=>okey(x)===k).length:0,after=ents(rest);
   B.drawn.push(n);
-  if(after.size===1){
+  if(hit&&after.size===1){
     const wk=[...after][0],inf=entInfo(wk);
     B.win={mode:'hk',n:inf.name?0:+inf.label,at:B.drawn.length,pool:poolAmt(),name:inf.name,c:inf.c,left:rest.length};
     B.rounds.push(Object.assign({},B.win));
@@ -1015,15 +1017,26 @@ function hkDraw(){
   const el=$('#wNum'),R=!RM.matches,d=Math.floor(n/10);
   const cand=al.filter(x=>Math.floor(x/10)===d);
   spinFx();
-  spinReels(el,n,{tc:4,td:R?1100:0,uc:12,ud:R?3000:0,tick:sfx.dtick,
+  spinReels(el,n,{tc:4,td:R?1100:0,uc:cand.length?12:8,ud:R?(cand.length?3000:1700):0,tick:sfx.dtick,
     onTens:dd=>{
       if(!R) return;
       sfx.clack();$('#wWord').textContent=up(DEC[dd]);
-      setOwner(cand.length<=6?`TEHLİKEDE: ${cand.join(' · ')}`:`BU ONLUKTA ${cand.length} SAYI TEHLİKEDE`,true);
-      renderLives(null,ents(cand));
-      sfx.heart();hb=setInterval(()=>sfx.heart(),600);
+      if(cand.length){
+        setOwner(cand.length<=6?`TEHLİKEDE: ${cand.join(' · ')}`:`BU ONLUKTA ${cand.length} SAYI TEHLİKEDE`,true);
+        renderLives(null,ents(cand));
+        sfx.heart();hb=setInterval(()=>sfx.heart(),600);
+      }else setOwner('BU ONLUKTA KİMSENİN SAYISI YOK',false);
     },
-    done:()=>{clearInterval(hb);busy=false;renderW();hkReveal(n,k,lives,before,after)}});
+    done:()=>{clearInterval(hb);busy=false;renderW();if(hit) hkReveal(n,k,lives,before,after);else hkBlank(n)}});
+}
+function hkBlank(n){
+  const el=$('#wNum');el.className=uc(n);restart(el,'burn');
+  renderLives();sfx.hiss();sparks(40,true);
+  const al=aliveNums(),nb=[n-1,n+1].find(x=>al.includes(x));
+  if(nb){const inf=entInfo(okey(nb));setOwner(`BOŞ! KIL PAYI · ${nb}${inf.name?' · '+up(inf.name):''}`,true,inf.c)}
+  else setOwner('BOŞ · KİMSE CAN KAYBETMEDİ',false);
+  say(word(n)+'. Boş!'+(nb?' Kıl payı!':''));
+  setTimeout(()=>el.classList.add('ash'),1000);
 }
 function hkReveal(n,k,lives,before,after){
   const el=$('#wNum'),inf=entInfo(k);el.className=uc(n);restart(el,'burn');

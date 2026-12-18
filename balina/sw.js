@@ -1,6 +1,6 @@
 // Balina: bir kez internetle açıldıktan sonra internetsiz de açılır.
 // Önce telefondaki kopyayı hemen gösterir, internet varsa arkada yenisini alır (bir sonraki açılışta gelir).
-const PRE='balina-',V=PRE+'3';
+const PRE='balina-',V=PRE+'4';
 const FILES=["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./fonts/cinzel-latin.woff2", "./fonts/cinzel-latin-ext.woff2", "./fonts/rubik-latin.woff2", "./fonts/rubik-latin-ext.woff2"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith(PRE)&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
