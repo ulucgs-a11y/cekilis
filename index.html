@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yılbaşı çekilişi</title>
 <meta name="claude:search" content="Uzaktan yılbaşı hediye çekilişi (gizli Noel Baba, yılbaşı kurası, torbadan isim çekme): düzenleyen isimleri yazar ve gruba tek bir bağlantı gönderir; herkes bağlantıda kendi ismine dokunup kırmızı kadife torbadan bir isim çeker. Kimse kendini çekmez, her isim bir kez çıkar, eşleşmeler tamamen rastgele. Koyu çam yeşili zemin, kar ve konfeti.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yılbaşı torbası 🎁">
+<meta property="og:description" content="İsmine dokun, torbadan çek. Kimse kendini çekmez, her isim bir kez çıkar.">
+<meta property="og:image" content="https://ulucgs-a11y.github.io/cekilis/onizleme.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#0d3a2d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,7 +27,7 @@ button:disabled{cursor:default;opacity:.45}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 [hidden]{display:none!important}
 svg{display:block}
-#snow,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snow,#fx{position:fixed;top:0;left:0;right:0;bottom:0;inset:0;width:100%;height:100%;pointer-events:none}
 #snow{z-index:0}#fx{z-index:60}
 main{position:relative;z-index:1;width:100%;max-width:760px;margin:0 auto;padding:24px 16px 48px}
 h1,h2,.disp{font-family:Fredoka,Rubik,sans-serif;font-weight:700;line-height:1.05;margin:0}
@@ -106,7 +113,7 @@ h1,h2,.disp{font-family:Fredoka,Rubik,sans-serif;font-weight:700;line-height:1.0
 .bad{max-width:520px;margin:0 auto;text-align:left}
 
 /* pencereler */
-.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(4,20,14,.66)}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(4,20,14,.66)}
 .card{width:100%;max-width:440px;background:var(--cream);color:var(--ink);border-radius:22px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .card h3{margin:0 0 8px;font:700 26px/1.15 Fredoka,Rubik,sans-serif}
 .card p{margin:0 0 16px}
@@ -173,9 +180,8 @@ h1,h2,.disp{font-family:Fredoka,Rubik,sans-serif;font-weight:700;line-height:1.0
     <details class="help">
       <summary>Bağlantı başkalarında açılmıyorsa</summary>
       <ol>
-        <li>Bu sayfayı claude.ai'de aç ve paylaş menüsünden bağlantıya sahip herkesin görebileceği şekilde paylaş.</li>
-        <li>Bağlantıyı kendine gönderip Claude'a giriş yapmamış bir tarayıcıda dene.</li>
-        <li>Açamayan kişi mesajı kopyalayıp bu sayfanın en altındaki kutuya yapıştırabilir.</li>
+        <li>Bağlantının tamamı gönderilmiş olmalı; sonu kesik bir bağlantı açılmaz. En garantisi “WhatsApp'ta gönder” düğmesi.</li>
+        <li>Açamayan kişi gelen mesajın tamamını kopyalayıp bu sayfanın en altındaki kutuya yapıştırabilir.</li>
       </ol>
     </details>
     <div class="row"><button id="redo" class="b3" type="button">Baştan yap</button><button id="wipe2" class="b3 warn" type="button">Her şeyi sil</button></div>
@@ -370,7 +376,7 @@ function renderOrg(){
   $('#who').innerHTML=b.names.slice().sort(coll.compare).map(n=>`<li>${esc(n)}</li>`).join('');
 }
 function addNames(text){
-  const parts=String(text).split(/[\n\r,;]+/).map(s=>s.replace(/^\s*[-*•\d.)]+\s*/,'').trim().slice(0,20)).filter(Boolean);
+  const parts=String(text).replace(/[\u0000-\u0009\u000b\u000c\u000e-\u001f\u007f\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g,'').replace(/\u00a0/g,' ').split(/[\n\r,;]+/).map(s=>s.replace(/^\s*[-*•\d.)]+\s*/,'').replace(/\s+/g,' ').trim().slice(0,20)).filter(Boolean);
   let added=0,dup='',full=false;
   for(const s of parts){
     if(O.names.some(n=>low(n)===low(s))){dup=dup||s;continue}
@@ -384,7 +390,7 @@ function addNames(text){
 }
 $('#addF').addEventListener('submit',e=>{e.preventDefault();const i=$('#nm');if(addNames(i.value)||!i.value.trim()) i.value='';i.focus()});
 $('#nm').addEventListener('paste',e=>{
-  const t=(e.clipboardData||window.clipboardData)?.getData('text')||'';
+  const cd=e.clipboardData||window.clipboardData,t=(cd&&cd.getData('text'))||'';
   if(/[\n\r,;]/.test(t)){e.preventDefault();const n=addNames(t);if(n) toast(`${n} isim eklendi`)}
 });
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b) return;O.names.splice(+b.dataset.i,1);save();renderOrg()});
