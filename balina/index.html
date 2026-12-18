@@ -394,9 +394,9 @@ const MODE={
   hk:{name:'Hayatta Kalan',icon:'#iH',ring:'ÇIKAN SAYI YANAR · SON KALAN HAVUZU ALIR · ÇIKAN SAYI YANAR · SON KALAN HAVUZU ALIR ·',
     txt:'Alınan sayılara dokunun. Torbadan sadece alınmış sayılar çıkar ve çıkan sayı <b>yanar</b>. Her sayın bir can: bütün sayıları yanan elenir, <b>en son ayakta kalan</b> havuzun tamamını alır. Her çekilişte torbada kalan her sayının çıkma şansı eşit.'},
   h2:{name:'Hedef 200',icon:'#iT',ring:'200’Ü GEÇEN YANAR · EN YAKIN HAVUZU ALIR · 200’Ü GEÇEN YANAR · EN YAKIN HAVUZU ALIR ·',
-    txt:'Herkes giriş parasını havuza koyar. Önce herkese torbadan <b>2 sayı</b> çekilir. Sonra her turda herkes <b>aynı anda</b> karar verir: 👍 ÇEK ya da ✊ DUR. Toplamı <b>200’ü geçen yanar</b>. En fazla 5 sayı çekilir. 200’ü geçmeden <b>200’e en yakın</b> olan havuzun tamamını alır; eşitlikte bölüşülür. Herkes yanarsa havuz bir sonraki oyuna devreder. Torbada 1–90 var; çıkan sayı geri girmez ve kalan her sayının çıkma şansı eşit.'}
+    txt:'Herkes giriş parasını havuza koyar. Önce herkese torbadan <b>2 sayı</b> çekilir. Sonra her turda herkes <b>aynı anda</b> karar verir: 👍 ÇEK ya da ✊ DUR. Toplamı <b>200’ü geçen yanar</b>. Sayı sınırı yok: herkes durana ya da yanana kadar oyun sürer. 200’ü geçmeden <b>200’e en yakın</b> olan havuzun tamamını alır; eşitlikte bölüşülür. Herkes yanarsa havuz bir sonraki oyuna devreder. Torbada 1–90 var; çıkan sayı geri girmez ve kalan her sayının çıkma şansı eşit.'}
 };
-const H2T=200,H2MAX=5,H2PL=18;
+const H2T=200,H2MAX=90,H2PL=18;
 let uidN=0;const uid=()=>'p'+Date.now().toString(36)+(uidN++).toString(36);
 const freshB=()=>({mode:'balina',price:200,people:[],sold:{},drawn:[],win:null,rounds:[],sound:true,voice:true,h2:{out:[],carry:0,g:null}});
 
@@ -702,17 +702,17 @@ function renderHB(o={}){
   const cur='cur' in o?o.cur:(!B.win&&g.phase==='draw'?g.q[g.qi]:null);
   const TAG={go:'',dur:'DURDU',bust:'YANDI',top:'TAM 200'};
   box.innerHTML=g.order.map(id=>{
-    const p=person(id)||{name:'?',c:ANON},x=g.st[id],t=tot(x),bust=x.s==='bust';
+    const p=person(id)||{name:'?',c:ANON},x0=g.st[id],x=id===o.pend?{n:x0.n.slice(0,-1),s:'go'}:x0,t=tot(x),bust=x.s==='bust';
     return `<div class="hp ${x.s}${id===cur?' cur':''}${wn.has(id)?' win':''}${id===o.fl?' fl':''}"><span class="hn"><i style="background:${p.c}"></i><span class="hnm">${esc(p.name)}</span>${TAG[x.s]?`<em class="hg">${TAG[x.s]}</em>`:''}</span><span class="ht"><b>${t}</b>${!bust&&t<H2T?`<small>kalan ${H2T-t}</small>`:''}</span><span class="hbar"><b style="width:${Math.min(100,t/2)}%;background:${bust?'#c3121a':p.c}"></b></span><span class="hs">${x.n.length?x.n.join(' + '):'henüz sayı yok'}</span></div>`;
   }).join('');
   box.hidden=false;
 }
 function renderDec(){
   const g=B.h2.g;if(!g) return;
-  const act=g.order.filter(id=>g.st[id].s==='go'),sh=g.shown;
+  const act=g.order.filter(id=>g.st[id].s==='go'),solo=act.length===1,sh=g.shown||solo,sp=solo?person(act[0]):null;
   $('#hDLab').textContent=`Karar zamanı · ${g.pass+1}. sayı`;
-  $('#hDH').textContent=sh?'Kim ne gösterdi?':'ÇEK mi, DUR mu?';
-  $('#hIns').innerHTML=sh?'Her oyuncunun gösterdiğini seçin, sonra <b>Devam</b>’a basın.':'Herkes kararını <b>kimseye söylemeden</b> versin. Geri sayımın sonunda <b>hep birlikte aynı anda</b> gösterin:';
+  $('#hDH').textContent=solo?'ÇEK mi, DUR mu?':sh?'Kim ne gösterdi?':'ÇEK mi, DUR mu?';
+  $('#hIns').innerHTML=solo?`Oyunda sadece <b>${esc(sp?sp.name:'?')}</b> kaldı, geri sayıma gerek yok. Kararını seçin, sonra <b>Devam</b>’a basın.`:sh?'Her oyuncunun gösterdiğini seçin, sonra <b>Devam</b>’a basın.':'Herkes kararını <b>kimseye söylemeden</b> versin. Geri sayımın sonunda <b>hep birlikte aynı anda</b> gösterin:';
   $('#hSig').hidden=sh;
   const RT={dur:'DURDU',bust:'YANDI',top:'TAM 200'};
   $('#hRows').innerHTML=g.order.map(id=>{
@@ -720,7 +720,7 @@ function renderDec(){
     const right=x.s!=='go'?`<small>${RT[x.s]}</small>`:sh?`<span class="hbt"><button class="hch" type="button" data-id="${esc(id)}" data-v="c" aria-pressed="${g.dec[id]==='c'}">👍 ÇEK</button><button class="hch" type="button" data-id="${esc(id)}" data-v="d" aria-pressed="${g.dec[id]==='d'}">✊ DUR</button></span>`:'<small>karar veriyor</small>';
     return `<div class="hrow ${x.s}"><i style="background:${p.c}"></i><b>${esc(p.name)}</b><em>${tot(x)}</em>${right}</div>`;
   }).join('');
-  $('#hCount').hidden=sh;$('#hGo').hidden=!sh;$('#hAgain').hidden=!sh;
+  $('#hCount').hidden=sh;$('#hGo').hidden=!sh;$('#hAgain').hidden=!sh||solo;
   $('#hGo').disabled=act.some(id=>!g.dec[id]);
 }
 function startH2(){
@@ -744,6 +744,7 @@ function h2Draw(){
   if(!g){$('#wWord').textContent='OYUN YOK';setOwner('Masada “Oyunu başlat”a basın',false);restart($('#wSeal'),'hit');return}
   if(g.phase!=='draw'){renderW();return}
   const id=g.q[g.qi],x=g.st[id],ds=new Set(g.drawn),bag=ALL.filter(n=>!ds.has(n));
+  if(!bag.length){g.order.forEach(k=>{if(g.st[k].s==='go') g.st[k].s='dur'});endH2();saveB();renderW();finishH2();return}
   const n=bag[rnd(bag.length)],t=tot(x)+n;
   x.n.push(n);g.drawn.push(n);
   if(t>H2T) x.s='bust'; else if(t===H2T) x.s='top';
@@ -752,13 +753,14 @@ function h2Draw(){
   if(g.qi>=g.q.length){
     const act=g.order.filter(k=>g.st[k].s==='go');
     if(g.pass<2&&act.length){g.pass++;g.q=act;g.qi=0;next='pass'}
-    else if(g.pass>=H2MAX||!act.length){endH2();next='end'}
+    else if(!act.length||g.drawn.length>=90){act.forEach(k=>g.st[k].s='dur');endH2();next='end'}
+    else if(act.length===1&&h2Leads(act[0])){g.st[act[0]].s='dur';g.auto=act[0];endH2();next='end'}
     else{g.phase='decide';g.dec={};g.shown=false;next='decide'}
   }
   saveB();busy=true;wake();
   const el=$('#wNum'),R=!RM.matches,p=person(id)||{name:'?',c:''};
   spinFx();
-  setOwner(`${up(p.name)} ÇEKİYOR`,true,p.c);renderHB({cur:id});
+  setOwner(`${up(p.name)} ÇEKİYOR`,true,p.c);renderHB({cur:id,pend:id});
   spinReels(el,n,{tc:3,td:R?650:0,uc:9,ud:R?1600:0,tick:sfx.dtick,
     onTens:dd=>{if(!R) return;sfx.clack();$('#wWord').textContent=up(DEC[dd])},
     done:()=>h2Reveal(id,n,t,next)});
@@ -785,8 +787,12 @@ function h2Reveal(id,n,t,next){
     else if(next==='decide') sfx.heart();
   },x.s==='go'?1400:2300);
 }
+/* tek kalan oyuncu herkesten öndeyse çekmesinin anlamı yok: oyun biter */
+function h2Leads(id){const g=B.h2.g,me=tot(g.st[id]);return g.order.every(k=>k===id||g.st[k].s==='bust'||tot(g.st[k])<me)}
 function finishH2(){
   const w=B.win;if(!w) return;
+  const g=B.h2.g,au=g&&g.auto?person(g.auto):null;
+  if(au){g.auto=null;saveB();setOwner(`${up(au.name)} ZATEN ÖNDE · OYUN BİTTİ`,true,au.c);busy=true;setTimeout(()=>{busy=false;finishH2()},2000);return}
   if(w.k){$('#wFlash').classList.add('big');restart($('#wFlash'),'go');restart($('#wStage'),'shake');sfx.boom();sfx.coins();sparks(170,true)}
   else{sfx.boom();sfx.toll();restart($('#wStage'),'shake')}
   busy=true;setTimeout(()=>{busy=false;showWin(true)},1300);
